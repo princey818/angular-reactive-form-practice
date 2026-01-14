@@ -1,29 +1,70 @@
 <div class="page-wrapper">
   <div class="form-card">
-    <h2>Create Account</h2>
+    <h2>Reactive Form</h2>
     <p>Please fill the details below</p>
 
-    <form>
+    <form [formGroup]="regForm" (ngSubmit)="register()">
+
+      <div class="form-group">
+
+        <label>First Name</label>
+        <input type="text" placeholder="Enter name" formControlName="fname">
+        <div *ngIf="regForm.controls['fname'].touched && !regForm.controls['fname'].valid">
+        <small class="error" *ngIf="regForm.controls['fname'].hasError('required')">First name is required</small>
+        <small class="error" *ngIf="regForm.controls['fname'].hasError('minlength')">min length should be 5 character</small>
+        <small class="error" *ngIf="regForm.controls['fname'].hasError('maxlength')">max length should be less than  10 character</small>
+        <small class="error" *ngIf="regForm.controls['fname'].hasError('pattern')">Only alphabets are allowed</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+       <label>Last Name</label>
+        <input type="text" placeholder="Enter name" formControlName="lname">
+        <div *ngIf="regForm.controls['lname'].touched && !regForm.controls['lname'].valid">
+        <small class="error" *ngIf="regForm.controls['lname'].hasError('required')">Last name is required</small>
+        <small class="error" *ngIf="regForm.controls['lname'].hasError('minlength')">min length should be 5 character</small>
+        <small class="error" *ngIf="regForm.controls['lname'].hasError('maxlength')">max length should be less than  10 character</small>
+        <small class="error" *ngIf="regForm.controls['lname'].hasError('pattern')">Only alphabets are allowed</small>
+        </div>
+      </div>
+      
       <div class="form-group">
         <label>Username</label>
-        <input type="text" placeholder="Enter username" />
-        <small class="error">Username is required</small>
+        <input type="text" placeholder="Enter username" formControlName="username">
+        <div *ngIf="regForm.controls['username'].touched && !regForm.controls['username'].valid">
+        <small class="error" *ngIf="regForm.controls['username'].hasError('required')">username name is required</small>
+        <small class="error" *ngIf="regForm.controls['username'].hasError('minlength')">min length should be 5 character</small>
+        <small class="error" *ngIf="regForm.controls['username'].hasError('maxlength')">max length should be less than  10 character</small>
+        </div>
       </div>
 
       <div class="form-group">
         <label>Email</label>
-        <input type="email" placeholder="Enter email" />
-        <small class="error">Enter valid email</small>
+        <input type="email" placeholder="Enter email" formControlName="email">
+        <div *ngIf="regForm.controls['email'].touched && !regForm.controls['email'].valid">
+        <small class="error" *ngIf="regForm.controls['email'].hasError('required')">email id is required</small>
+        <small class="error" *ngIf="regForm.controls['email'].hasError('email')">email id should be correct</small>
+        </div>
       </div>
 
       <div class="form-group">
         <label>Password</label>
-        <input type="password" placeholder="Enter password" />
-        <small class="error">Minimum 6 characters</small>
+        <input type="password" placeholder="Enter password (Optional)" formControlName="password" >
       </div>
 
-      <button type="submit">
+      <button type="submit" [disabled]="regForm.invalid">
         Submit
+      </button>
+        <button (click)="reset1()">
+        Cancel 1
+      </button>
+
+       <button (click)="reset2()">
+        Cancel 2
+      </button>
+
+      <button (click)="fillData()">
+       Fill Data
       </button>
     </form>
   </div>

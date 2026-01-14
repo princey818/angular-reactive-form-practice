@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Form } from './form/form';
+import { TemplateForm } from './template-form/template-form';
 
 @Component({
   selector: 'app-root',
